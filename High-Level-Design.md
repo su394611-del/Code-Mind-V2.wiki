@@ -88,6 +88,8 @@ The rule for choosing the release candidate was set before the benchmark ran: th
 on held-out repositories. SFT scored 32.4%, one-pass DPO 32.2% and two-pass DPO 31.6%. The first two
 are 2 items in 1,000 apart, so they are effectively tied.
 
+The [published weights](https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo) are the two-pass DPO version, not the SFT version that this rule picked.
+
 ## 4. Deployment
 
 ```mermaid
@@ -109,7 +111,9 @@ flowchart LR
         MF[("Model folder")] --> RUN["run_moe_fim.py"]
     end
     CODE --> DOCK
-    CK -->|"download, check SHA-256"| MF
+    CK -->|"download, check SHA-256"| UP["Publisher's computer"]
+    UP -->|"two-pass DPO version"| HF[("Hugging Face<br/>weights and release page")]
+    HF -->|"download once"| MF
     CODE --> RUN
     CODE --> WEB
 ```
