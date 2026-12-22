@@ -23,8 +23,9 @@ flowchart LR
     P --> O["DPO study"]
     M --> B{"Benchmark<br/>and pick"}
     O --> B
-    B -->|"best on held-out gaps"| R["Release candidate:<br/>the SFT model"]
-    R --> L["Offline completion<br/>on a laptop"]
+    B -->|"best on held-out gaps"| R["Benchmark pick:<br/>the SFT model"]
+    O -->|"two passes"| W[("Published weights<br/>on Hugging Face")]
+    W --> L["Offline completion<br/>on a laptop"]
 ```
 
 ## Pages
@@ -42,11 +43,14 @@ flowchart LR
 ## Status
 
 - Training, the DPO study, the 8-bit check and the benchmarks finished on 19 December 2026.
-- Release date: 23 December 2026. The V2 weights are not published yet.
+- Released on 23 December 2026. [Release page](https://su394611-del.github.io/Code-Mind-V2/release/) · [Weights on Hugging Face](https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo).
+- **The published weights are the two-pass DPO version.** The benchmark picked the SFT version, which scored
+  slightly higher at filling gaps (32.4% against 31.6%).
 - V2 is best at filling gaps. It is much weaker than Qwen2.5-Coder-1.5B at writing whole functions;
   see [[Evaluation and Results]].
 
 ## License
 
 CodeMind V2 is **source-available, for non-commercial use only**, because its preference training
-used KodCode-V1, a dataset licensed for non-commercial use. CodeMind V2.1 will be fully open source.
+used KodCode-V1, a dataset licensed for non-commercial use. The code is under PolyForm Noncommercial
+1.0.0 and the weights are under CC BY-NC 4.0. CodeMind V2.1 will be fully open source.
