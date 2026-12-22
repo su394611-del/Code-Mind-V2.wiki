@@ -144,6 +144,7 @@ held-out repositories. `report` adds Wilson 95% intervals and exact McNemar test
 
 ## 4. Not in this repository
 
-- **Model weights, datasets, generated pairs and logs.**
+- **Model weights.** They are on [Hugging Face](https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo), with a small loader, `codemind_v2.py`.
+- **Datasets, generated pairs and logs.**
 - **The VS Code extension.** It is in the [V1 repository](https://github.com/su394611-del/Code-Mind),
   under `offline/vscode-fim`.
