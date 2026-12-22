@@ -310,8 +310,10 @@ The diagram shows the fields in memory; both kinds of record are stored as JSON 
 
 ## 11. Model files
 
+Both versions use the same layout. The published DPO version stores `base/` in 32-bit.
+
 | File | Content | Size |
 |---|---|---|
-| `base/model.safetensors` | Qwen2 weights with the trained feed-forward layers, bf16 | 3.09 GB |
+| `base/model.safetensors` | Trained Qwen2 weights | 3.09 GB (SFT, bf16) or 6.17 GB (published DPO, 32-bit) |
 | `moe.safetensors` | Routers and adapter experts, 32-bit | 38 MB |
 | `engram.safetensors` | Tables, projections, hash constants and token map, 32-bit | 1.09 GB |
