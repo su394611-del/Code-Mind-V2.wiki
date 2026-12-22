@@ -317,3 +317,23 @@ Both versions use the same layout. The published DPO version stores `base/` in 3
 | `base/model.safetensors` | Trained Qwen2 weights | 3.09 GB (SFT, bf16) or 6.17 GB (published DPO, 32-bit) |
 | `moe.safetensors` | Routers and adapter experts, 32-bit | 38 MB |
 | `engram.safetensors` | Tables, projections, hash constants and token map, 32-bit | 1.09 GB |
+
+## 12. Benchmark method
+
+| Setting | Value |
+|---|---|
+| Items | 3,642 per model: 1,000 held-out gaps, 1,600 from Real-FIM-Eval, 400 KodCode problems, 642 from HumanEval and MultiPL-E |
+| Real-FIM-Eval filter | 1,046 of 8,441 four-language examples removed first, because their repository is in the training data |
+| Prompt | Up to 4,096 tokens, keeping the code nearest the gap |
+| Gap length | Reference answers of at most 128 tokens; models may write up to 160 |
+| Coding tasks | Up to 384 new tokens, tests stopped after 20 seconds |
+| Statistics | Wilson 95% intervals and exact two-sided McNemar tests on paired items, with no correction for multiple comparisons |
+
+## 13. Engineering notes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Sampling took about 5 minutes per batch | The training export had the KV cache turned off, so every new token reread the whole prompt | Turn the cache on when loading. In a small test the answers were identical and about 25 times faster |
+| All Java tests would fail | MultiPL-E's Java tests need the javatuples library | Install it, and check each language before using GPU time |
+| Timed-out tests kept running | Only the parent process was stopped | Run each test in its own process group and stop the group |
+| A few corpus rows were cut in two | Rare line-separator characters inside source files | The trainer and the benchmarks skip the broken rows |
