@@ -1,7 +1,28 @@
 # Running the Code
 
-Commands for each stage. The V2 weights and datasets are not published here, so training needs your own
-copy of the data. File descriptions are in [[Code Description]].
+How to use the published model, and how to run each training stage. File descriptions are in
+[[Code Description]].
+
+## Use the published model
+
+You do not need to train anything. The [weights](https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo) are about 7.3 GB.
+
+```bash
+pip install torch transformers==5.27.1 safetensors huggingface_hub
+hf download sudhanshu42844/codemind-v2-1.5b-dpo --local-dir codemind-v2
+cd codemind-v2
+python codemind_v2.py                    # demo
+python codemind_v2.py my_file.py --int8  # my_file.py contains one <FILL> marker
+```
+
+If Windows does not recognize `hf`, use Python instead:
+
+```powershell
+python -c "from huggingface_hub import snapshot_download as d; d('sudhanshu42844/codemind-v2-1.5b-dpo', local_dir='codemind-v2')"
+```
+
+The model has three parts and needs all of them. Loading only `base/` with Transformers leaves out the
+experts and the memory. The sections below are for training your own version.
 
 ## 1. Get the code and test it
 
@@ -94,7 +115,7 @@ bash /root/codemind-rlhf/run_bench_v2.sh
 This also needs `bench-kodcode.jsonl` and `fim-python-he.jsonl` in `codemind-rlhf/data`. They are
 datasets, so they are not in the repository. Results are written to `/root/codemind/bench_v2/RESULTS.md`.
 
-## 7. Fill a gap
+## 7. Fill a gap with a model you trained
 
 With a trained model folder, mark the gap in a file with `<FILL>` and run:
 
