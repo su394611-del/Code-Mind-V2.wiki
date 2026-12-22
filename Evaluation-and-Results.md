@@ -3,6 +3,9 @@
 How CodeMind V2 was tested and what it scored. The benchmark code is `codemind-rlhf/bench_v2.py`.
 More analysis is on the [research page](https://su394611-del.github.io/codemind/v2/).
 
+> **Which version is this?** In sections 2 and 3, "CodeMind V2" is the SFT version, which the benchmark
+> picked. The [published weights](https://huggingface.co/sudhanshu42844/codemind-v2-1.5b-dpo) are the two-pass DPO version. Its scores are in section 4.
+
 ## 1. Tests
 
 Every model got the same prompts, greedy decoding and full attention.
@@ -49,10 +52,10 @@ usually stops after one. Use V2 to complete code, not to write functions from a 
 
 | Version | Held-out exact | Real-FIM exact | KodCode | HumanEval |
 |---|---|---|---|---|
-| **SFT, 16-bit (release candidate)** | 32.4% | 3.5% | 12.8% | 14.3% |
+| **SFT, 16-bit (benchmark pick)** | 32.4% | 3.5% | 12.8% | 14.3% |
 | SFT, 8-bit | 33.0% | 3.4% | 12.8% | 14.6% |
 | DPO, one pass | 32.2% | 3.6% | 14.2% | 18.4% |
-| DPO, two passes | 31.6% | 3.6% | 13.5% | 16.7% |
+| **DPO, two passes (published)** | 31.6% | 3.6% | 13.5% | 16.7% |
 
 DPO did not improve gap filling, so it was not selected. The 8-bit version scored within one point of
 the 16-bit version on all four tests.
