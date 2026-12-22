@@ -23,7 +23,8 @@ flowchart TD
     E --> L["bench_v2.py"]
     K --> L
     L --> M{"Best exact match on<br/>held-out repositories"}
-    M --> N["SFT model is the<br/>release candidate"]
+    M --> N["Benchmark pick:<br/>SFT model"]
+    K -->|"two passes"| Q[("Published on<br/>Hugging Face")]
     N --> O["Check again in 8-bit"]
 ```
 
