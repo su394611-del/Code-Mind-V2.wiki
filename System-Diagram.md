@@ -57,7 +57,7 @@ flowchart TB
 
     subgraph LAP["Developer computer, offline"]
         direction LR
-        REL[("Release candidate<br/>base + MoE + Engram")]
+        REL[("Downloaded model<br/>base + MoE + Engram")]
         RT["Local runtime<br/>run_moe_fim.py"]
         SRCF["Source file<br/>with a gap"]
     end
@@ -72,7 +72,9 @@ flowchart TB
     A1 -. "frozen reference" .-> DPO
     A1 --> BEN
     A2 --> BEN
-    BEN -->|"picks the SFT model"| REL
+    BEN --> PICK["Benchmark pick:<br/>SFT model"]
+    A2 -->|"two-pass version"| HUB[("Hugging Face<br/>codemind-v2-1.5b-dpo")]
+    HUB -->|"download once"| REL
     REL --> RT
     SRCF --> RT
     RT -->|"filled gap"| SRCF
